@@ -14,6 +14,7 @@ export type PostMeta = Omit<Post, "body">;
 const VISIBLE_TAGS = 10;
 
 interface PostListProps {
+  basePath: string;
   posts: PostMeta[];
   tags: { tag: string; count: number }[];
   /** When true, reads ?tag= from the URL so filtered views are shareable. */
@@ -32,7 +33,7 @@ function PostListWithQuery(props: PostListProps) {
   return <PostListView {...props} activeTag={activeTag} />;
 }
 
-function PostListView({ posts, tags, activeTag }: PostListProps & { activeTag: string | null }) {
+function PostListView({ basePath, posts, tags, activeTag }: PostListProps & { activeTag: string | null }) {
   const [showAllTags, setShowAllTags] = useState(false);
   const filtered = activeTag ? posts.filter((p) => p.tags.includes(activeTag)) : posts;
   const collapsible = tags.length > VISIBLE_TAGS;
@@ -44,13 +45,13 @@ function PostListView({ posts, tags, activeTag }: PostListProps & { activeTag: s
       <nav aria-label="Filter posts by tag" className="mx-auto mt-10 max-w-4xl">
         <ul className="flex flex-wrap justify-center gap-2">
           <li>
-            <TagLink href="/blog" active={activeTag === null}>
+            <TagLink href={basePath} active={activeTag === null}>
               All <span className="opacity-60">{posts.length}</span>
             </TagLink>
           </li>
           {visibleTags.map(({ tag, count }) => (
             <li key={tag}>
-              <TagLink href={`/blog?tag=${encodeURIComponent(tag)}`} active={activeTag === tag}>
+              <TagLink href={`${basePath}?tag=${encodeURIComponent(tag)}`} active={activeTag === tag}>
                 #{tag} <span className="opacity-60">{count}</span>
               </TagLink>
             </li>

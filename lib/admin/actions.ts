@@ -4,7 +4,9 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { validatePostFields } from "@/lib/posts";
-import { getSupabase, IMAGES_BUCKET, POSTS_TAG } from "@/lib/supabase";
+import { FILE_TYPES, fileExtension, MAX_FILE_MB_FILES, MAX_FILE_MB_SUPABASE } from "@/lib/files";
+import { FILES_BUCKET, getSupabase, IMAGES_BUCKET, POSTS_TAG } from "@/lib/supabase";
+import { slugify } from "@/lib/utils";
 import { adminEnabled, clearSession, requireAdmin, setSession, verifyPassword } from "./auth";
 import { validateContent } from "./contentSchema";
 import { deletePost, getAdminPost, postExists, savePost, SLUG_RE } from "./posts";
@@ -59,7 +61,7 @@ function successMessage(what: string, kind: "post" | "content"): string {
 
 function revalidateSite(): void {
   revalidateTag(POSTS_TAG);
-  for (const p of ["/", "/blog", "/rss.xml", "/sitemap.xml"]) revalidatePath(p);
+  for (const p of ["/", "/blog", "/learning-ai", "/rss.xml", "/sitemap.xml"]) revalidatePath(p);
   revalidatePath("/blog/[slug]", "page");
   revalidatePath("/admin", "layout");
 }
@@ -209,6 +211,78 @@ export async function uploadImageAction(formData: FormData): Promise<ActionResul
 
     await writeFile(`public/blog/${name}`, bytes, `admin: upload image ${name}`);
     return { ok: true, url: `/blog/${name}`, mode: saveMode("post"), message: successMessage(`Image ${name}`, "post") };
+  } catch (err) {
+    return errorResult(err);
+  }
+}
+
+/* ---------------- PDFs and notes ---------------- */
+
+const FILE_TYPE_ERROR = "Only PDF, MD or TXT files are allowed.";
+
+function attachmentName(original: string, ext: string): string {
+  return `${slugify(original.replace(/\.[a-z0-9]+$/i, "")) || "file"}-${Date.now().toString(36)}.${ext}`;
+}
+
+/**
+ * Supabase: returns a one-time URL the browser uploads to directly. Sending the file
+ * through this server instead would hit Vercel's 4.5 MB request limit.
+ */
+export async function createFileUploadAction(
+  fileName: string,
+  size: number,
+): Promise<ActionResult<{ uploadUrl: string; contentType: string; url: string }>> {
+  try {
+    requireAdmin();
+    if (saveMode("post") !== "supabase") return { ok: false, error: "Supabase is not configured." };
+    const ext = fileExtension(fileName);
+    const contentType = FILE_TYPES[ext];
+    if (!contentType) return { ok: false, error: FILE_TYPE_ERROR };
+    const maxBytes = MAX_FILE_MB_SUPABASE * 1024 * 1024;
+    if (size > maxBytes) return { ok: false, error: `File is larger than ${MAX_FILE_MB_SUPABASE} MB. Please compress it first.` };
+
+    const { storage } = getSupabase("fresh");
+    const { data: buckets, error: listError } = await storage.listBuckets();
+    if (listError) return { ok: false, error: `File upload to Supabase failed: ${listError.message}` };
+    if (!buckets.some((b) => b.id === FILES_BUCKET)) {
+      const { error } = await storage.createBucket(FILES_BUCKET, {
+        public: true,
+        fileSizeLimit: maxBytes,
+        allowedMimeTypes: Array.from(new Set(Object.values(FILE_TYPES))),
+      });
+      if (error) return { ok: false, error: `Could not create the "${FILES_BUCKET}" bucket: ${error.message}. Run supabase/schema.sql.` };
+    }
+
+    const name = attachmentName(fileName, ext);
+    const bucket = storage.from(FILES_BUCKET);
+    const { data, error } = await bucket.createSignedUploadUrl(name);
+    if (error) return { ok: false, error: `File upload to Supabase failed: ${error.message}` };
+    return {
+      ok: true,
+      uploadUrl: data.signedUrl,
+      contentType,
+      url: bucket.getPublicUrl(name).data.publicUrl,
+      mode: "supabase",
+      message: `${fileName} attached. Save the post to publish it.`,
+    };
+  } catch (err) {
+    return errorResult(err);
+  }
+}
+
+/** Without Supabase: writes the file to public/blog (or commits it to GitHub). */
+export async function uploadFileAction(formData: FormData): Promise<ActionResult<{ url: string }>> {
+  try {
+    requireAdmin();
+    const file = formData.get("file");
+    if (!(file instanceof File)) return { ok: false, error: "No file received." };
+    const ext = fileExtension(file.name);
+    if (!FILE_TYPES[ext]) return { ok: false, error: FILE_TYPE_ERROR };
+    if (file.size > MAX_FILE_MB_FILES * 1024 * 1024) return { ok: false, error: `File is larger than ${MAX_FILE_MB_FILES} MB. Please compress it first.` };
+
+    const name = attachmentName(file.name, ext);
+    await writeFile(`public/blog/${name}`, new Uint8Array(await file.arrayBuffer()), `admin: upload file ${name}`);
+    return { ok: true, url: `/blog/${name}`, mode: saveMode("post"), message: `${file.name} attached. Save the post to publish it.` };
   } catch (err) {
     return errorResult(err);
   }

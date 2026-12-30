@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { impact } from "@/data/content";
 import { Section } from "@/components/Section";
 import { FadeUp } from "@/components/FadeUp";
@@ -41,6 +43,17 @@ export function Impact() {
                   </li>
                 ))}
               </ul>
+
+              {card.post && (
+                <Link
+                  href={`/blog/${card.post}`}
+                  aria-label={`Read the full story: ${card.title}`}
+                  className="group/link mt-6 inline-flex items-center gap-1.5 self-start text-[14px] font-medium text-accent-ink"
+                >
+                  Read the full story
+                  <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover/link:translate-x-0.5" />
+                </Link>
+              )}
             </FadeUp>
           );
         })}

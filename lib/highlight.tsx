@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 
 /**
- * Matches the numbers recruiters skim for: "5h → 3h", "~3,000 tests", "~12 minutes",
+ * Matches the numbers worth skimming for: "5h → 3h", "~3,000 tests", "~12 minutes",
  * "6 Spot Awards", "4 releases". Digits glued to letters (k6, mTLS) are skipped.
  */
 const METRIC_RE =

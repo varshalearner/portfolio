@@ -25,24 +25,24 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Varsha Sharma — SDET | API & Performance Test Automation",
+    default: "Varsha Sharma — SDET, Test Infrastructure & Reliability",
     template: "%s — Varsha Sharma",
   },
   description:
-    "SDET with 1.5 years at FICO. API automation, performance and resiliency testing for cloud microservices. Open to SDET roles in NCR and remote.",
+    "I break distributed systems on purpose, then build the tests that stop them breaking the same way twice. Case studies, projects and writing.",
   openGraph: {
     type: "website",
     siteName: site.name,
     url: site.url,
-    title: "Varsha Sharma — SDET | API & Performance Test Automation",
+    title: "Varsha Sharma — SDET, Test Infrastructure & Reliability",
     description:
-      "SDET with 1.5 years at FICO. API automation, performance and resiliency testing for cloud microservices. Open to SDET roles in NCR and remote.",
+      "I break distributed systems on purpose, then build the tests that stop them breaking the same way twice. Case studies, projects and writing.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Varsha Sharma — SDET | API & Performance Test Automation",
+    title: "Varsha Sharma — SDET, Test Infrastructure & Reliability",
     description:
-      "SDET with 1.5 years at FICO. API automation, performance and resiliency testing for cloud microservices.",
+      "I break distributed systems on purpose, then build the tests that stop them breaking the same way twice. Case studies, projects and writing.",
   },
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],

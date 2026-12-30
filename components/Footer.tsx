@@ -1,16 +1,12 @@
 import Link from "next/link";
 import { ArrowUp, Mail, Rss } from "lucide-react";
-import { footer, hero, nav, site } from "@/data/content";
+import { footer, hero, site } from "@/data/content";
 import { Logo } from "@/components/Logo";
 import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
+import { navItems } from "@/lib/nav";
 import { isUsableUrl } from "@/lib/utils";
 
 export function Footer() {
-  const sections = nav.map((label) => {
-    const id = label.toLowerCase();
-    return { label, href: id === "blog" ? "/blog" : `/#${id}` };
-  });
-
   return (
     <footer className="relative mt-8 overflow-hidden border-t border-line/10">
       <div className="container-site relative pb-10 pt-14">
@@ -37,7 +33,7 @@ export function Footer() {
           <nav aria-label="Footer">
             <p className="font-mono text-[11.5px] uppercase tracking-[0.18em] text-muted/80">Sections</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px]">
-              {sections.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="text-muted transition-colors hover:text-text">
                     {item.label}

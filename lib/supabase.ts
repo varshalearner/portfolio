@@ -14,6 +14,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export const POSTS_TABLE = "posts";
 export const IMAGES_BUCKET = "blog-images";
+/** PDFs and notes attached to posts. Created on the first upload if schema.sql has not been re-run. */
+export const FILES_BUCKET = "blog-files";
 /** Cache tag on every public post query. Admin saves call revalidateTag(POSTS_TAG). */
 export const POSTS_TAG = "posts";
 

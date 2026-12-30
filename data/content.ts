@@ -67,6 +67,8 @@ export interface ImpactCard {
   approach: string;
   result: string;
   tags: string[];
+  /** Slug of a published post that tells the full story. Omit for no link. */
+  post?: string;
 }
 
 export interface Impact {
@@ -91,6 +93,8 @@ export interface QaProject {
   description: string;
   tags: string[];
   repo: string;
+  /** URL of the running app. Empty = no button. */
+  demo?: string;
   live: boolean;
 }
 
@@ -121,6 +125,13 @@ export interface Blog {
   authorLine: string;
 }
 
+/** The /learning-ai page. */
+export interface Learning {
+  heading: string;
+  subheading: string;
+  empty: string;
+}
+
 export interface Contact {
   heading: string;
   line: string;
@@ -141,6 +152,7 @@ export interface SiteContent {
   skills: Skills;
   projects: Projects;
   blog: Blog;
+  learning: Learning;
   contact: Contact;
   footer: Footer;
 }
@@ -156,6 +168,7 @@ export const impact = typed.impact;
 export const skills = typed.skills;
 export const projects = typed.projects;
 export const blog = typed.blog;
+export const learning = typed.learning;
 export const contact = typed.contact;
 export const footer = typed.footer;
 

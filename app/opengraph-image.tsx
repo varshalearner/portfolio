@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { hero, site } from "@/data/content";
 
 export const runtime = "edge";
-export const alt = "Varsha Sharma — SDET · QA Automation Engineer";
+export const alt = "Varsha Sharma — SDET, Test Infrastructure & Reliability";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

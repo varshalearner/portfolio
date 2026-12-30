@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { MDXComponents } from "mdx/types";
 import { AlertTriangle, Info, Lightbulb } from "lucide-react";
 import { CodeBlock } from "@/components/CodeBlock";
+import { FileLink } from "@/components/FileLink";
+import { attachmentType } from "@/lib/files";
 import { cn } from "@/lib/utils";
 
 type HeadingProps = React.ComponentPropsWithoutRef<"h2">;
@@ -24,6 +26,14 @@ function AnchorHeading({ as: Tag, id, children, className, ...props }: HeadingPr
 }
 
 function MdxLink({ href = "", children, ...props }: React.ComponentPropsWithoutRef<"a">) {
+  const fileType = attachmentType(href);
+  if (fileType) {
+    return (
+      <FileLink href={href} type={fileType}>
+        {children}
+      </FileLink>
+    );
+  }
   const isExternal = /^https?:\/\//.test(href) || href.startsWith("mailto:");
   if (isExternal) {
     return (

@@ -2,14 +2,26 @@
 
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { FileLink } from "@/components/FileLink";
+import { attachmentType } from "@/lib/files";
 
 const components: Components = {
   pre: ({ children }) => <pre className="preview-pre">{children}</pre>,
-  a: ({ href, children }) => (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
-  ),
+  a: ({ href = "", children }) => {
+    const type = attachmentType(href);
+    if (type) {
+      return (
+        <FileLink href={href} type={type}>
+          {children}
+        </FileLink>
+      );
+    }
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        {children}
+      </a>
+    );
+  },
   table: ({ children }) => (
     <div className="table-wrap">
       <table>{children}</table>

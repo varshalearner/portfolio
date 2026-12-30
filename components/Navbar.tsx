@@ -4,27 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Download, Menu, X } from "lucide-react";
-import { nav, site } from "@/data/content";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { site } from "@/data/content";
+import { navItems as items } from "@/lib/nav";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { GitHubIcon } from "@/components/Icons";
 import { Logo } from "@/components/Logo";
 import { cn } from "@/lib/utils";
 
-interface NavItem {
-  label: string;
-  href: string;
-  id: string;
-}
-
-const items: NavItem[] = nav.map((label) => {
-  const id = label.toLowerCase();
-  return { label, id, href: id === "blog" ? "/blog" : `/#${id}` };
-});
-
-/** The home page's "Latest Writing" section lights up the Blog link. */
+/** The home page's latest posts section lights up the Writing link. */
 const SECTION_ALIASES: Record<string, string> = { writing: "blog" };
 
-export function Navbar({ resumeAvailable }: { resumeAvailable: boolean }) {
+export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const reduce = useReducedMotion();
@@ -43,7 +34,7 @@ export function Navbar({ resumeAvailable }: { resumeAvailable: boolean }) {
   // Highlight the section in view: the last one whose top has passed 35% of the viewport.
   useEffect(() => {
     if (!isHome) {
-      setActiveId(pathname.startsWith("/blog") ? "blog" : "");
+      setActiveId(pathname.startsWith("/blog") ? "blog" : pathname === "/learning-ai" ? "learning-ai" : "");
       return;
     }
     const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
@@ -140,7 +131,7 @@ export function Navbar({ resumeAvailable }: { resumeAvailable: boolean }) {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <NavCta resumeAvailable={resumeAvailable} className="hidden sm:inline-flex" />
+          <NavCta className="hidden sm:inline-flex" />
           <button
             ref={toggleRef}
             type="button"
@@ -186,7 +177,7 @@ export function Navbar({ resumeAvailable }: { resumeAvailable: boolean }) {
               </ul>
             </nav>
             <div className="p-2 pt-3">
-              <NavCta resumeAvailable={resumeAvailable} className="w-full" onClick={() => setOpen(false)} />
+              <NavCta className="w-full" onClick={() => setOpen(false)} />
             </div>
           </motion.div>
         )}
@@ -195,27 +186,17 @@ export function Navbar({ resumeAvailable }: { resumeAvailable: boolean }) {
   );
 }
 
-/** Resume download when the PDF exists, otherwise a "Let's talk" jump to the contact section. */
-function NavCta({
-  resumeAvailable,
-  className,
-  onClick,
-}: {
-  resumeAvailable: boolean;
-  className?: string;
-  onClick?: () => void;
-}) {
-  const classes = cn("btn-primary !min-h-10 px-4 text-[14px]", className);
-  if (resumeAvailable) {
-    return (
-      <a href={site.resume} download className={classes} onClick={onClick}>
-        <Download size={16} aria-hidden="true" /> Resume
-      </a>
-    );
-  }
+/** Points at the code rather than a sales pitch. */
+function NavCta({ className, onClick }: { className?: string; onClick?: () => void }) {
   return (
-    <Link href="/#contact" className={classes} onClick={onClick}>
-      Let&apos;s talk <ArrowRight size={16} aria-hidden="true" />
-    </Link>
+    <a
+      href={site.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn("btn-primary !min-h-10 px-4 text-[14px]", className)}
+      onClick={onClick}
+    >
+      <GitHubIcon size={16} /> GitHub
+    </a>
   );
 }

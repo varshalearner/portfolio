@@ -9,6 +9,7 @@ import rehypePrettyCode, { type Options as PrettyCodeOptions } from "rehype-pret
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { about, blog, site } from "@/data/content";
 import { formatDate, getAdjacentPosts, getAllPosts, getPostBySlug } from "@/lib/posts";
+import { isLearningNote, LEARNING_PATH, LEARNING_TAG } from "@/lib/sections";
 import { extractToc } from "@/lib/toc";
 import { hasFile } from "@/lib/site";
 import { mdxComponents } from "@/components/MDXComponents";
@@ -83,6 +84,8 @@ export default async function PostPage({ params }: { params: { slug: string } })
     },
   });
 
+  const isNote = isLearningNote(post);
+  const indexPath = isNote ? LEARNING_PATH : "/blog";
   const toc = extractToc(post.body);
   const { previous, next } = await getAdjacentPosts(post.slug);
   const photoAvailable = hasFile(about.photo);
@@ -111,10 +114,10 @@ export default async function PostPage({ params }: { params: { slug: string } })
         <div className="mx-auto max-w-post lg:grid lg:max-w-[1000px] lg:grid-cols-[minmax(0,720px)_1fr] lg:gap-14">
           <article>
             <Link
-              href="/blog"
+              href={indexPath}
               className="inline-flex items-center gap-1.5 rounded-full border border-line/10 bg-line/[0.03] px-3.5 py-1.5 text-[13.5px] font-medium text-muted transition-colors hover:border-line/20 hover:text-text"
             >
-              <ArrowLeft size={16} aria-hidden="true" /> All posts
+              <ArrowLeft size={16} aria-hidden="true" /> {isNote ? "All Learning AI notes" : "All posts"}
             </Link>
 
             <header className="mt-6">
@@ -134,7 +137,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
               <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tags">
                 {post.tags.map((tag) => (
                   <li key={tag}>
-                    <Link href={`/blog?tag=${encodeURIComponent(tag)}`} className="chip hover:bg-accent/20">
+                    <Link href={tag === LEARNING_TAG ? LEARNING_PATH : `${indexPath}?tag=${encodeURIComponent(tag)}`} className="chip hover:bg-accent/20">
                       #{tag}
                     </Link>
                   </li>

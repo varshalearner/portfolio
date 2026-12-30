@@ -23,14 +23,14 @@ export function Projects() {
   return (
     <Section
       id="projects"
-      eyebrow="Portfolio"
+      eyebrow="Open source"
       heading={projects.heading}
       subheading={hasLive ? projects.subheading : undefined}
     >
       {hasLive ? (
-        <SpotlightGroup className="grid gap-5 md:grid-cols-2">
+        <SpotlightGroup className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {liveQa.map((project, i) => (
-            <FadeUp as="article" key={project.title} delay={(i % 2) * 0.08} className="card card-hover spotlight flex flex-col p-6 md:p-8">
+            <FadeUp as="article" key={project.title} delay={(i % 3) * 0.08} className="card card-hover spotlight flex flex-col p-6 md:p-7">
               <span className="icon-box">
                 <FlaskConical size={20} aria-hidden="true" />
               </span>
@@ -43,10 +43,15 @@ export function Projects() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-6">
+              <div className="mt-6 flex flex-wrap gap-2">
                 <a href={project.repo} target="_blank" rel="noopener noreferrer" className="btn-secondary !min-h-10 text-[14px]">
-                  <GitHubIcon size={16} /> View code <ArrowUpRight size={15} aria-hidden="true" />
+                  <GitHubIcon size={16} /> Code
                 </a>
+                {isUsableUrl(project.demo) && (
+                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn-secondary !min-h-10 text-[14px]">
+                    Live app <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </FadeUp>
           ))}

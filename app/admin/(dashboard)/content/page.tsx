@@ -20,7 +20,7 @@ export default async function ContentPage() {
     <div className="mx-auto max-w-6xl">
       <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Site content</h1>
       <p className="mt-1 text-[14px] text-muted">
-        Everything a recruiter reads on the home page lives here. Edit a section, then press Save.
+        Everything visitors read on the home page lives here. Edit a section, then press Save.
       </p>
       {loadError && (
         <Notice variant="error" className="mt-4">

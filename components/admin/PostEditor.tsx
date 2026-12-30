@@ -16,6 +16,7 @@ import {
   List,
   ListOrdered,
   Loader2,
+  Paperclip,
   PenLine,
   Quote,
   Save,
@@ -23,11 +24,20 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
-import { deletePostAction, savePostAction, uploadImageAction, type SavePostInput } from "@/lib/admin/actions";
+import {
+  createFileUploadAction,
+  deletePostAction,
+  savePostAction,
+  uploadFileAction,
+  uploadImageAction,
+  type SavePostInput,
+} from "@/lib/admin/actions";
 import type { StorageInfo } from "@/lib/admin/storage";
 import { MarkdownPreview } from "@/components/admin/MarkdownPreview";
 import { TagInput } from "@/components/admin/TagInput";
 import { Notice } from "@/components/admin/Notice";
+import { FILE_ACCEPT, fileExtension, FILE_TYPES, MAX_FILE_MB_FILES, MAX_FILE_MB_SUPABASE } from "@/lib/files";
+import { isLearningNote, LEARNING_TAG } from "@/lib/sections";
 import { cn, slugify } from "@/lib/utils";
 
 export interface PostDraft {
@@ -84,6 +94,9 @@ export function PostEditor({ initial, originalSlug, storage, invalidReason, just
   const [deleting, setDeleting] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const attachInputRef = useRef<HTMLInputElement>(null);
+  const maxFileMb = storage.posts === "supabase" ? MAX_FILE_MB_SUPABASE : MAX_FILE_MB_FILES;
+  const isNote = isLearningNote(post);
 
   const savedJson = useRef(JSON.stringify(initial));
   const dirty = JSON.stringify(post) !== savedJson.current;
@@ -298,6 +311,47 @@ export function PostEditor({ initial, originalSlug, storage, invalidReason, just
     setStatus({ kind: "success", text: result.message });
   };
 
+  const attachFile = async (file: File) => {
+    // Checked here first: an oversized request would be rejected before our own error message.
+    if (!(fileExtension(file.name) in FILE_TYPES)) {
+      setStatus({ kind: "error", text: "Only PDF, MD or TXT files are allowed." });
+      return;
+    }
+    if (file.size > maxFileMb * 1024 * 1024) {
+      setStatus({ kind: "error", text: `File is larger than ${maxFileMb} MB. Please compress it first.` });
+      return;
+    }
+    setUploading(true);
+    try {
+      let url: string;
+      let message: string;
+      if (storage.posts === "supabase") {
+        const ticket = await createFileUploadAction(file.name, file.size);
+        if (!ticket.ok) throw new Error(ticket.error);
+        const res = await fetch(ticket.uploadUrl, {
+          method: "PUT",
+          headers: { "Content-Type": ticket.contentType, "Cache-Control": "max-age=31536000" },
+          body: file,
+        });
+        if (!res.ok) throw new Error(`File upload to Supabase failed (${res.status}): ${await res.text()}`);
+        ({ url, message } = ticket);
+      } else {
+        const fd = new FormData();
+        fd.append("file", file);
+        const result = await uploadFileAction(fd);
+        if (!result.ok) throw new Error(result.error);
+        ({ url, message } = result);
+      }
+      const label = file.name.replace(/\.[a-z0-9]+$/i, "").replace(/[[\]\\_*`<>{}\s]+/g, " ").trim() || "Notes";
+      insertAtCursor(`\n\n[${label}](${url})\n\n`);
+      setStatus({ kind: "success", text: message });
+    } catch (err) {
+      setStatus({ kind: "error", text: err instanceof Error ? err.message : String(err) });
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const toolbar: { action: string; label: string; icon: React.ReactNode }[] = [
     { action: "bold", label: "Bold (Ctrl+B)", icon: <Bold size={16} /> },
     { action: "italic", label: "Italic (Ctrl+I)", icon: <Italic size={16} /> },
@@ -399,6 +453,15 @@ export function PostEditor({ initial, originalSlug, storage, invalidReason, just
                   >
                     {uploading ? <Loader2 size={16} className="animate-spin" /> : <ImageIcon size={16} />}
                   </button>
+                  <button
+                    type="button"
+                    title={`Attach a PDF or notes file (max ${maxFileMb} MB)`}
+                    disabled={uploading || !storage.postsWritable}
+                    onClick={() => attachInputRef.current?.click()}
+                    className="ml-1 inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[13px] font-medium text-muted hover:bg-accent-soft hover:text-text disabled:opacity-40"
+                  >
+                    {uploading ? <Loader2 size={16} className="animate-spin" /> : <Paperclip size={16} />} Attach PDF / notes
+                  </button>
                   <span className="ml-auto px-2 font-mono text-[12px] text-muted">
                     {words} words · {minutes} min read
                   </span>
@@ -423,6 +486,18 @@ export function PostEditor({ initial, originalSlug, storage, invalidReason, just
                   aria-label="Post body (Markdown)"
                   placeholder="Write in Markdown…"
                   className="block min-h-[60vh] w-full resize-y bg-transparent p-4 font-mono text-[14px] leading-relaxed outline-none placeholder:text-muted/60"
+                />
+                <input
+                  ref={attachInputRef}
+                  type="file"
+                  accept={FILE_ACCEPT}
+                  aria-label="Attach a PDF or notes file"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) void attachFile(f);
+                    e.target.value = "";
+                  }}
                 />
                 <input
                   ref={fileInputRef}
@@ -468,6 +543,25 @@ export function PostEditor({ initial, originalSlug, storage, invalidReason, just
         {/* Metadata sidebar */}
         <aside className="space-y-5">
           <div className="card space-y-4 p-5">
+            <div>
+              <span className="label">Section</span>
+              <div role="group" aria-label="Section" className="flex overflow-hidden rounded-lg border border-border">
+                {[false, true].map((note) => (
+                  <button
+                    key={String(note)}
+                    type="button"
+                    aria-pressed={isNote === note}
+                    onClick={() => {
+                      if (note === isNote) return;
+                      update("tags", note ? [LEARNING_TAG, ...post.tags] : post.tags.filter((t) => t !== LEARNING_TAG));
+                    }}
+                    className={cn("flex-1 py-2 text-[13px] font-medium", isNote === note ? "bg-accent-soft text-accent-ink" : "text-muted hover:text-text")}
+                  >
+                    {note ? "Learning AI" : "Blog"}
+                  </button>
+                ))}
+              </div>
+            </div>
             <div>
               <label htmlFor="title" className="label">
                 Title

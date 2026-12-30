@@ -60,5 +60,15 @@ on conflict (id) do update
       file_size_limit = excluded.file_size_limit,
       allowed_mime_types = excluded.allowed_mime_types;
 
+-- ---------------------------------------------------------------------------
+-- PDFs and notes attached to posts
+-- ---------------------------------------------------------------------------
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('blog-files', 'blog-files', true, 20971520, array['application/pdf', 'text/plain'])
+on conflict (id) do update
+  set public = excluded.public,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
 -- Let the API see the new table right away.
 notify pgrst, 'reload schema';

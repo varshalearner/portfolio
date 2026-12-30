@@ -44,6 +44,9 @@ export function factIcon(label: string): LucideIcon {
   if (/experience|years|role/.test(n)) return Briefcase;
   if (/award|recogn/.test(n)) return Award;
   if (/release|ship|deploy/.test(n)) return Rocket;
+  if (/focus/.test(n)) return Gauge;
+  if (/building/.test(n)) return Code2;
+  if (/learning/.test(n)) return BookOpen;
   if (/location|based|city/.test(n)) return MapPin;
   if (/education|degree|college|universit/.test(n)) return GraduationCap;
   return Sparkles;

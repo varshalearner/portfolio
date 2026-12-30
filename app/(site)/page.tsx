@@ -18,11 +18,10 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: site.name,
-    jobTitle: "SDET · QA Automation Engineer",
+    jobTitle: "SDET",
     url: site.url,
     email: `mailto:${site.email}`,
     sameAs: [site.linkedin, site.github],
-    worksFor: { "@type": "Organization", name: "FICO" },
   };
 
   return (
@@ -30,12 +29,12 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       <Hero resumeAvailable={resumeAvailable} />
       <ToolsMarquee />
-      <About photoAvailable={photoAvailable} />
-      <Experience />
       <Impact />
-      <Skills />
       <Projects />
       <LatestPosts />
+      <About photoAvailable={photoAvailable} />
+      <Skills />
+      <Experience />
       <Contact resumeAvailable={resumeAvailable} />
     </>
   );

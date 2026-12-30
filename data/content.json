@@ -1,48 +1,47 @@
 {
   "site": {
     "name": "Varsha Sharma",
-    "title": "SDET · QA Automation Engineer",
+    "title": "SDET · Test Infrastructure & Reliability",
     "url": "https://varshalearner.vercel.app",
     "email": "varshalearner@gmail.com",
     "linkedin": "https://linkedin.com/in/varshalearner",
     "github": "https://github.com/varshalearner",
     "resume": "/resume.pdf"
   },
-  "nav": ["About", "Experience", "Impact", "Skills", "Projects", "Blog", "Contact"],
+  "nav": ["Work", "Projects", "Writing", "Learning AI", "About", "Experience", "Contact"],
   "hero": {
-    "label": "SDET · QA Automation Engineer",
+    "label": "SDET · Test Infrastructure & Reliability",
     "name": "Varsha Sharma",
-    "tagline": "I build API, performance and resiliency test automation for cloud microservices.",
+    "tagline": "I break distributed systems on purpose, then build the tests that stop them breaking the same way twice.",
     "terminal": {
       "command": "$ pytest tests/ -n auto",
       "output": "3000 passed in 3h (was 5h)"
     },
-    "status": "Open to SDET roles · Immediate joiner · NCR / Remote",
+    "status": "Now: building ThoughtsBlink Studio, then trying to break it",
     "stats": [
-      { "value": "5h → 3h", "label": "3,000-test regression suite" },
-      { "value": "~190", "label": "Tests built from scratch" },
-      { "value": "~200", "label": "Auth & security tests" },
-      { "value": "6", "label": "Spot Awards in ~1 year" }
+      { "value": "5h → 3h", "label": "Runtime of a 3,000-test regression suite" },
+      { "value": "12m → 30s", "label": "Test cleanup, parallel in dependency order" },
+      { "value": "72h", "label": "Longevity runs on Kubernetes microservices" },
+      { "value": "~200", "label": "Negative and security tests for auth flows" }
     ],
     "buttons": [
-      { "label": "View My Work", "href": "#impact", "variant": "secondary" },
-      { "label": "Download Resume", "href": "/resume.pdf", "variant": "primary" }
+      { "label": "See the work", "href": "#impact", "variant": "primary" },
+      { "label": "Read the blog", "href": "/blog", "variant": "secondary" }
     ]
   },
   "about": {
-    "heading": "About Me",
+    "heading": "How I work",
     "paragraphs": [
-      "I'm an SDET with about 1.5 years of experience at FICO, testing enterprise SaaS microservices running on Kubernetes. I specialise in API automation, performance and resiliency testing, and identity/security testing.",
-      "I like making testing faster and smarter. I built a complete test suite from scratch, cut a 3,000-test regression suite from 5 hours to 3, and built an AI-powered regression analyzer that our dev team later adopted. That work earned me 6 Spot Awards in about a year.",
-      "I'm looking for SDET roles where I can own quality and reliability for a product."
+      "I like the part of engineering where something fails and nobody knows why yet. Kill a pod under load, send a token signed with the wrong key, leave a service running for 72 hours, and see what actually happens.",
+      "At FICO I did that for enterprise microservices on Kubernetes: test frameworks, performance and chaos testing, and identity flows. I also built the tooling around it, including an AI regression analyzer that the dev team later took over and deployed.",
+      "Outside work I built ThoughtsBlink Studio, a live art marketplace, partly so I'd have a real production system to test. My own suite has found four bugs in it so far."
     ],
     "photo": "/profile.png",
     "facts": [
-      { "label": "Experience", "value": "~1.5 years at FICO" },
-      { "label": "Spot Awards", "value": "6" },
-      { "label": "Releases supported", "value": "4 releases + 2 hotfixes" },
-      { "label": "Location", "value": "NCR / Remote, India" },
-      { "label": "Education", "value": "[DEGREE, COLLEGE, YEAR]" }
+      { "label": "Focus", "value": "APIs, performance, chaos, identity" },
+      { "label": "Building", "value": "ThoughtsBlink Studio" },
+      { "label": "Learning", "value": "AWS" },
+      { "label": "Based in", "value": "India" }
     ]
   },
   "experience": [
@@ -56,7 +55,7 @@
         "Cut the DMP Core regression suite (~3,000 tests) from 5 hours to 3 using shared resources and parallel execution; reduced test cleanup from ~12 minutes to ~30 seconds.",
         "Wrote ~200 negative and security tests for authentication flows: OIDC, SAML, JWT and mTLS.",
         "Built an AI-powered regression analyzer that finds likely failure causes from Jenkins, Kubernetes logs and code, and auto-creates Jira defects with logs; later adopted and deployed by the dev team.",
-        "Supported 4 releases and 2 hotfixes; received 6 Spot Awards."
+        "Supported 4 releases and 2 hotfixes."
       ]
     },
     {
@@ -71,15 +70,16 @@
     }
   ],
   "impact": {
-    "heading": "Impact at FICO",
-    "subheading": "Selected work. Code is proprietary, so each card shows the problem, approach and result.",
+    "heading": "Problems I've worked on",
+    "subheading": "From my time at FICO. The code is proprietary, so here is the thinking: what was wrong, what I tried, what changed.",
     "cards": [
       {
         "title": "Regression suite: 5h → 3h",
         "problem": "A ~3,000-test regression suite took 5 hours, slowing every release validation.",
         "approach": "Optimized one test class by hand, wrote rules from it, then built a Claude command to apply them across the suite. Added shared resources, parallel runs, and parallel cleanup in dependency order.",
         "result": "Runtime 5h → 3h, cleanup ~12 min → ~30 sec. The command was used by all 8 people on the team.",
-        "tags": ["Rest Assured", "Java", "Parallel execution", "Claude"]
+        "tags": ["Rest Assured", "Java", "Parallel execution", "Claude"],
+        "post": "regression-suite-5h-to-3h"
       },
       {
         "title": "Test suite built from scratch",
@@ -100,51 +100,55 @@
         "problem": "Unknown how services behave when pods fail.",
         "approach": "Ran Chaos Mesh pod-kill experiments independently.",
         "result": "Found that pods lacked graceful shutdown, so in-flight API calls failed. Developers added graceful shutdown.",
-        "tags": ["Chaos Mesh", "Kubernetes", "Resiliency"]
+        "tags": ["Chaos Mesh", "Kubernetes", "Resiliency"],
+        "post": "chaos-testing-graceful-shutdown"
       }
     ]
   },
   "skills": {
     "heading": "Skills",
     "groups": [
-      { "name": "Languages", "items": ["Python", "Java", "SQL"] },
-      { "name": "API Testing", "items": ["pytest", "Rest Assured", "Postman"] },
+      { "name": "Languages", "items": ["Python", "Java", "TypeScript", "SQL"] },
+      { "name": "API & UI Testing", "items": ["pytest", "Rest Assured", "Postman", "Playwright", "Selenium"] },
       { "name": "Performance & Reliability", "items": ["k6", "JMeter", "Chaos Mesh"] },
       { "name": "Security & Identity", "items": ["OIDC", "SAML", "JWT", "mTLS"] },
       { "name": "CI/CD & DevOps", "items": ["Jenkins", "GitHub Actions", "Docker", "Kubernetes", "Git"] },
       { "name": "Tools", "items": ["Jira", "qTest", "Bitbucket"] },
       { "name": "AI in Testing", "items": ["Claude API", "Claude Code", "AI-assisted test optimization"] }
     ],
-    "learning": { "name": "Currently learning", "items": ["Playwright", "Selenium", "AWS"] }
+    "learning": { "name": "Currently learning", "items": ["AWS"] }
   },
   "projects": {
-    "heading": "Projects",
-    "subheading": "Public QA projects you can run yourself.",
-    "comingSoon": "QA projects coming soon on GitHub.",
+    "heading": "Things I build and break",
+    "subheading": "Public code. One of these is a live app, and another is the suite that keeps finding bugs in it.",
+    "comingSoon": "More projects on GitHub.",
     "qa": [
       {
-        "title": "API Automation Framework",
-        "description": "pytest framework for a booking API with [NUMBER] positive, negative and auth tests, JSON schema checks and HTML reports, running on every push via GitHub Actions.",
-        "tags": ["Python", "pytest", "requests", "GitHub Actions"],
-        "repo": "[REPO URL]",
-        "live": false
+        "title": "ThoughtsBlink Studio",
+        "description": "A live art marketplace: sellers upload work, an admin reviews it, buyers shop and commission pieces. Built with row-level security, server-verified payments and a sketch canvas for briefs.",
+        "tags": ["Next.js", "TypeScript", "Supabase", "Playwright"],
+        "repo": "https://github.com/varshalearner/Art-Studio",
+        "demo": "https://thoughtsblink.vercel.app",
+        "live": true
       },
       {
-        "title": "Performance Test Suite",
-        "description": "k6 load, stress and soak scenarios with pass/fail thresholds on latency and error rate, with results summarised in the README.",
-        "tags": ["k6", "Performance", "GitHub Actions"],
-        "repo": "[REPO URL]",
-        "live": false
+        "title": "The suite that tests it",
+        "description": "24 UI and API tests that run against the real production site across buyer, seller and admin roles. It cleans up after itself, and it has found 4 bugs, each written up with steps and evidence.",
+        "tags": ["Python", "pytest", "Selenium", "GitHub Actions"],
+        "repo": "https://github.com/varshalearner/pytest-selenium-automation-framework",
+        "demo": "",
+        "live": true
       },
       {
-        "title": "UI Automation Suite",
-        "description": "Playwright tests for an e-commerce demo using Page Object Model, running in parallel in CI.",
-        "tags": ["Playwright", "POM", "GitHub Actions"],
-        "repo": "[REPO URL]",
-        "live": false
+        "title": "Identity Playground",
+        "description": "Working notes on OAuth 2.0, OIDC, SAML, JWT, mTLS and sessions. For each one: how the flow works, how a developer implements it, how to test it, and what goes wrong.",
+        "tags": ["OIDC", "SAML", "JWT", "mTLS"],
+        "repo": "https://github.com/varshalearner/identity-playground",
+        "demo": "",
+        "live": true
       }
     ],
-    "earlierHeading": "Earlier Projects",
+    "earlierHeading": "Earlier builds",
     "earlier": [
       {
         "title": "SightCall",
@@ -173,15 +177,20 @@
     ]
   },
   "blog": {
-    "heading": "Blog",
-    "subheading": "Notes on API testing, performance, reliability and using AI in QA.",
-    "homeHeading": "Latest Writing",
+    "heading": "Writing",
+    "subheading": "What I learned from slow suites, killed pods and bad tokens.",
+    "homeHeading": "Latest writing",
     "viewAll": "View all posts →",
-    "authorLine": "Varsha Sharma is an SDET working on API, performance and resiliency test automation."
+    "authorLine": "Varsha Sharma is an SDET who writes about test infrastructure, reliability and breaking APIs on purpose."
+  },
+  "learning": {
+    "heading": "Learning AI",
+    "subheading": "My notes as I learn AI: how it works, where it breaks, and how to test it.",
+    "empty": "First notes are on the way."
   },
   "contact": {
-    "heading": "Let's Talk",
-    "line": "I'm open to SDET and QA automation roles in NCR or remote. The fastest way to reach me is email."
+    "heading": "Say hello",
+    "line": "Working on flaky suites, chaos experiments or auth flows? Found a bug on this site? I'd like to hear about it."
   },
   "footer": {
     "text": "© 2026 Varsha Sharma · Built with Next.js",

@@ -50,13 +50,13 @@ export const contentSections: ContentSection[] = [
   {
     key: "nav",
     label: "Navigation",
-    description: "Navbar labels. Each one must match a section: About, Experience, Impact, Skills, Projects, Blog, Contact.",
+    description: "Navbar labels. Each one must match a section: Work, Projects, Writing, Learning AI, About, Experience, Skills, Contact.",
     schema: tags("Navbar links"),
   },
   {
     key: "hero",
     label: "Hero",
-    description: "The first screen a recruiter sees.",
+    description: "The first screen a visitor sees.",
     schema: {
       kind: "object",
       label: "Hero",
@@ -170,6 +170,7 @@ export const contentSections: ContentSection[] = [
               approach: text("Approach", undefined, 3),
               result: text("Result", "Shown in the green result box. Put the numbers here.", 2),
               tags: tags("Tags"),
+              post: str("Post slug (optional)", "Links the card to a published post, e.g. regression-suite-5h-to-3h.", { mono: true, optional: true }),
             },
           },
         },
@@ -220,6 +221,7 @@ export const contentSections: ContentSection[] = [
               description: text("Description", undefined, 3),
               tags: tags("Tags"),
               repo: str("Repository URL", undefined, { mono: true }),
+              demo: str("Live URL (optional)", "Leave empty to hide the button.", { mono: true, optional: true }),
               live: { kind: "boolean", label: "Live", help: "Turn on once the repo is public." },
             },
           },
@@ -262,6 +264,20 @@ export const contentSections: ContentSection[] = [
         homeHeading: str("Home section heading"),
         viewAll: str("“View all” link text"),
         authorLine: text("Author line", "Shown under every post.", 2),
+      },
+    },
+  },
+  {
+    key: "learning",
+    label: "Learning AI",
+    description: "Headings for the Learning AI page. Notes are posts with Section set to Learning AI.",
+    schema: {
+      kind: "object",
+      label: "Learning AI",
+      fields: {
+        heading: str("Heading"),
+        subheading: text("Subheading", undefined, 2),
+        empty: str("Text when there are no notes yet"),
       },
     },
   },
@@ -315,6 +331,7 @@ function validateNode(schema: FieldSchema, value: unknown, path: string, errors:
   switch (schema.kind) {
     case "string":
     case "text":
+      if (schema.optional && value === undefined) return;
       if (typeof value !== "string") errors.push(`${path}: must be text`);
       else if (!schema.optional && value.trim() === "") errors.push(`${path}: cannot be empty`);
       return;

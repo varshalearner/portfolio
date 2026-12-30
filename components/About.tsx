@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Briefcase } from "lucide-react";
-import { about, experience, hero, site } from "@/data/content";
+import { Terminal } from "lucide-react";
+import { about, site } from "@/data/content";
 import { Section } from "@/components/Section";
 import { FadeUp } from "@/components/FadeUp";
 import { factIcon } from "@/lib/icons";
@@ -9,15 +9,13 @@ import { isPlaceholder } from "@/lib/utils";
 export function About({ photoAvailable }: { photoAvailable: boolean }) {
   // Facts still holding a [PLACEHOLDER] stay hidden until the owner fills them in.
   const facts = about.facts.filter((fact) => !isPlaceholder(fact.value));
-  const status = hero.status.split("·")[0]?.trim();
   const role = site.title.split("·")[0]?.trim();
-  const company = experience[0]?.company;
 
   return (
-    <Section id="about" eyebrow="Get to know me" heading={about.heading}>
+    <Section id="about" eyebrow="About" heading={about.heading}>
       <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
         <FadeUp>
-          <Portrait photoAvailable={photoAvailable} status={status} badge={role && company ? `${role} @ ${company}` : undefined} />
+          <Portrait photoAvailable={photoAvailable} badge={role} />
         </FadeUp>
 
         <div>
@@ -59,7 +57,7 @@ export function About({ photoAvailable }: { photoAvailable: boolean }) {
  * Cut-out portrait standing in a gradient disc: the photo is clipped to the disc's
  * lower half (rounded-b-full) so the head and shoulders pop out over the top edge.
  */
-function Portrait({ photoAvailable, status, badge }: { photoAvailable: boolean; status?: string; badge?: string }) {
+function Portrait({ photoAvailable, badge }: { photoAvailable: boolean; badge?: string }) {
   const initials = site.name
     .split(" ")
     .map((w) => w[0])
@@ -111,18 +109,9 @@ function Portrait({ photoAvailable, status, badge }: { photoAvailable: boolean; 
         </span>
       )}
 
-      {status && (
-        <div className="absolute -left-1 bottom-[12%] inline-flex animate-float items-center gap-2 rounded-full border border-line/10 bg-card/85 px-3.5 py-2 text-[13px] font-semibold shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] backdrop-blur-xl sm:-left-4">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-70" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-          </span>
-          {status}
-        </div>
-      )}
       {badge && (
         <div className="absolute -right-1 top-[34%] inline-flex animate-float items-center gap-2 rounded-full border border-line/10 bg-card/85 px-3.5 py-2 text-[13px] font-semibold shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] backdrop-blur-xl [animation-delay:-3s] sm:-right-4">
-          <Briefcase size={14} className="text-accent-ink" aria-hidden="true" />
+          <Terminal size={14} className="text-accent-ink" aria-hidden="true" />
           {badge}
         </div>
       )}

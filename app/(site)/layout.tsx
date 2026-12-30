@@ -1,10 +1,8 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Backdrop } from "@/components/ui/Backdrop";
-import { hasResume } from "@/lib/site";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  const resumeAvailable = hasResume();
   return (
     <>
       <a
@@ -14,7 +12,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         Skip to content
       </a>
       <Backdrop />
-      <Navbar resumeAvailable={resumeAvailable} />
+      <Navbar />
       <main id="main" className="overflow-x-clip">
         {children}
       </main>

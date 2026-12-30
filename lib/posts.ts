@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
+import { isLearningNote } from "@/lib/sections";
 import { getSupabase, isSupabaseConfigured, POST_COLUMNS, POSTS_TABLE, type PostRow } from "@/lib/supabase";
 
 export const POSTS_DIR = path.join(process.cwd(), "content", "blog");
@@ -149,9 +150,18 @@ export async function getPostBySlug(slug: string): Promise<Post | undefined> {
   return (await getAllPosts()).find((p) => p.slug === slug);
 }
 
-export async function getAllTags(): Promise<{ tag: string; count: number }[]> {
+/** Posts for the blog page: everything except Learning AI notes. */
+export async function getBlogPosts(): Promise<Post[]> {
+  return (await getAllPosts()).filter((p) => !isLearningNote(p));
+}
+
+export async function getLearningNotes(): Promise<Post[]> {
+  return (await getAllPosts()).filter(isLearningNote);
+}
+
+export function countTags(posts: Post[]): { tag: string; count: number }[] {
   const counts = new Map<string, number>();
-  for (const post of await getAllPosts()) {
+  for (const post of posts) {
     for (const tag of post.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
   }
   return Array.from(counts.entries())
@@ -159,11 +169,13 @@ export async function getAllTags(): Promise<{ tag: string; count: number }[]> {
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
 
-/** Previous = older post, next = newer post (list is newest first). */
+/** Previous = older post, next = newer post in the same section (list is newest first). */
 export async function getAdjacentPosts(slug: string): Promise<{ previous?: Post; next?: Post }> {
-  const posts = await getAllPosts();
-  const index = posts.findIndex((p) => p.slug === slug);
-  if (index === -1) return {};
+  const all = await getAllPosts();
+  const current = all.find((p) => p.slug === slug);
+  if (!current) return {};
+  const posts = all.filter((p) => isLearningNote(p) === isLearningNote(current));
+  const index = posts.indexOf(current);
   return {
     next: index > 0 ? posts[index - 1] : undefined,
     previous: index < posts.length - 1 ? posts[index + 1] : undefined,

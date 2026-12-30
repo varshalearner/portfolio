@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export function Experience() {
   return (
-    <Section id="experience" eyebrow="Career" heading="Experience">
+    <Section id="experience" eyebrow="Background" heading="Where I've worked">
       <SpotlightGroup className="relative mx-auto max-w-5xl">
         {/* timeline rail */}
         <span

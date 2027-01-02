@@ -10,7 +10,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
 import { cn } from "@/lib/utils";
 
 /** Tools shown as floating chips around the terminal, if they appear in Skills. */
-const FLOATING_TOOLS = ["pytest", "k6", "Chaos Mesh", "Kubernetes", "Rest Assured", "Jenkins"];
+const FLOATING_TOOLS = ["Rest Assured", "k6", "Chaos Mesh", "Kubernetes", "pytest", "Jenkins"];
 
 export function Hero({ resumeAvailable }: { resumeAvailable: boolean }) {
   // Hide the resume button until public/resume.pdf exists; promote the next button if needed.

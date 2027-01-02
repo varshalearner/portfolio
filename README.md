@@ -205,8 +205,8 @@ export const hero = {
   tagline:
     "I build API, performance and resiliency test automation for cloud microservices.",
   terminal: {
-    command: "$ pytest tests/ -n auto",
-    output: "3000 passed in 3h (was 5h)",
+    command: "$ mvn test",
+    output: "3,000 tests in 3h (was 5h)",
   },
   status: "Open to SDET roles · Immediate joiner · NCR / Remote",
   buttons: [
@@ -240,8 +240,8 @@ export const experience = [
     period: "Jul 2025 – Oct 2026",
     points: [
       "Built the DMP Metering test suite from scratch: ~190 tests across 5 microservices covering functional, performance, 72-hour longevity and resiliency testing (pytest, k6, Chaos Mesh).",
-      "Cut the DMP Core regression suite (~3,000 tests) from 5 hours to 3 using shared resources and parallel execution; reduced test cleanup from ~12 minutes to ~30 seconds.",
-      "Wrote ~200 negative and security tests for authentication flows: OIDC, SAML, JWT and mTLS.",
+      "Cut the DMP Core regression suite (~3,000 tests) from 5 hours to 3 using shared resources and parallel execution; reduced test cleanup from 6–12 minutes to under 2 minutes.",
+      "Wrote negative and security tests for authentication flows: OIDC, SAML, JWT and mTLS.",
       "Built an AI-powered regression analyzer that finds likely failure causes from Jenkins, Kubernetes logs and code, and auto-creates Jira defects with logs; later adopted and deployed by the dev team.",
       "Supported 4 releases and 2 hotfixes; received 6 Spot Awards.",
     ],
@@ -270,7 +270,7 @@ export const impact = {
       approach:
         "Optimized one test class by hand, wrote rules from it, then built a Claude command to apply them across the suite. Added shared resources, parallel runs, and parallel cleanup in dependency order.",
       result:
-        "Runtime 5h → 3h, cleanup ~12 min → ~30 sec. The command was used by all 8 people on the team.",
+        "Runtime 5h → 3h, cleanup 6–12 min → under 2 min. The command was used by all 8 people on the team.",
       tags: ["Rest Assured", "Java", "Parallel execution", "Claude"],
     },
     {
@@ -305,7 +305,7 @@ export const impact = {
 export const skills = {
   heading: "Skills",
   groups: [
-    { name: "Languages", items: ["Python", "Java", "SQL"] },
+    { name: "Languages", items: ["Java", "Python", "SQL"] },
     { name: "API Testing", items: ["pytest", "Rest Assured", "Postman"] },
     { name: "Performance & Reliability", items: ["k6", "JMeter", "Chaos Mesh"] },
     { name: "Security & Identity", items: ["OIDC", "SAML", "JWT", "mTLS"] },
@@ -461,7 +461,7 @@ Create each post below as its own file in `content/blog/`, using the file name g
 ````mdx
 ---
 title: "How I Cut a 3,000-Test Regression Suite from 5 Hours to 3"
-description: "Shared setup, parallel runs, and a cleanup step that went from 12 minutes to 30 seconds."
+description: "Shared setup, parallel runs, and a cleanup step that went from 6–12 minutes to under 2."
 date: "2026-11-18"
 tags: ["test-optimization", "rest-assured", "parallel-testing", "ai-in-qa"]
 draft: false
@@ -478,7 +478,7 @@ When a suite is that slow, people start skipping it. That is when bugs slip into
 Two things stood out:
 
 - **Repeated setup.** Many tests created the same expensive test data again and again, even when they only read it.
-- **Slow cleanup.** Deleting everything the tests created took about 12 minutes, because resources were deleted one by one.
+- **Slow cleanup.** Deleting everything the tests created took 6 to 12 minutes, because resources were deleted one by one.
 
 Neither was a single big bug. It was hundreds of small inefficiencies spread across the suite.
 
@@ -501,7 +501,7 @@ Applying these rules by hand across thousands of tests would have taken weeks. S
 
 The whole QA team of 8 used the command, and we applied it across most of the suite.
 
-## Fixing the cleanup: 12 minutes to 30 seconds
+## Fixing the cleanup: 6–12 minutes to under 2
 
 Cleanup was slow because it deleted resources one at a time. The new approach:
 
@@ -529,7 +529,7 @@ pool.shutdown();
 ## The result
 
 - Full regression: **5 hours → 3 hours**
-- Cleanup: **~12 minutes → ~30 seconds**
+- Cleanup: **6–12 minutes → under 2 minutes**
 - The rules and the command were adopted by the whole team
 
 ## What I learned
@@ -554,7 +554,7 @@ draft: false
 
 Most API suites check that the right request returns the right answer. Real users, broken clients and attackers send the wrong requests. Negative tests check that the API fails safely and clearly.
 
-I've written around 200 negative and security tests for authentication APIs, and these are the categories I always cover.
+I've written negative and security tests for authentication APIs, and these are the categories I always cover.
 
 ## The checklist
 
@@ -778,7 +778,7 @@ draft: true
 
 ## Why login flows need extra attention
 
-If login breaks, nobody can use the product. If login is weak, the wrong people can. I spent a large part of my work writing negative and security tests for authentication, around 200 of them, and these are the checks I come back to.
+If login breaks, nobody can use the product. If login is weak, the wrong people can. I spent a large part of my work writing negative and security tests for authentication, and these are the checks I come back to.
 
 ## JWT: the token itself
 

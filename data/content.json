@@ -8,21 +8,21 @@
     "github": "https://github.com/varshalearner",
     "resume": "/resume.pdf"
   },
-  "nav": ["Work", "Projects", "Writing", "Learning AI", "About", "Experience", "Contact"],
+  "nav": ["Work", "Projects", "Writing", "About", "Experience", "Contact"],
   "hero": {
     "label": "SDET · Test Infrastructure & Reliability",
     "name": "Varsha Sharma",
     "tagline": "I break distributed systems on purpose, then build the tests that stop them breaking the same way twice.",
     "terminal": {
-      "command": "$ pytest tests/ -n auto",
-      "output": "3000 passed in 3h (was 5h)"
+      "command": "$ mvn test",
+      "output": "3,000 tests in 3h (was 5h)"
     },
     "status": "Now: building ThoughtsBlink Studio, then trying to break it",
     "stats": [
       { "value": "5h → 3h", "label": "Runtime of a 3,000-test regression suite" },
-      { "value": "12m → 30s", "label": "Test cleanup, parallel in dependency order" },
+      { "value": "12m → <2m", "label": "Slowest test cleanup, now parallel in dependency order" },
       { "value": "72h", "label": "Longevity runs on Kubernetes microservices" },
-      { "value": "~200", "label": "Negative and security tests for auth flows" }
+      { "value": "~190", "label": "Tests built from scratch for 5 microservices" }
     ],
     "buttons": [
       { "label": "See the work", "href": "#impact", "variant": "primary" },
@@ -52,8 +52,8 @@
       "period": "Jul 2025 – Oct 2026",
       "points": [
         "Built the DMP Metering test suite from scratch: ~190 tests across 5 microservices covering functional, performance, 72-hour longevity and resiliency testing (pytest, k6, Chaos Mesh).",
-        "Cut the DMP Core regression suite (~3,000 tests) from 5 hours to 3 using shared resources and parallel execution; reduced test cleanup from ~12 minutes to ~30 seconds.",
-        "Wrote ~200 negative and security tests for authentication flows: OIDC, SAML, JWT and mTLS.",
+        "Cut the DMP Core regression suite (~3,000 tests) from 5 hours to 3 using shared resources and parallel execution; reduced test cleanup from 6–12 minutes to under 2 minutes.",
+        "Wrote negative and security tests for authentication flows: OIDC, SAML, JWT and mTLS.",
         "Built an AI-powered regression analyzer that finds likely failure causes from Jenkins, Kubernetes logs and code, and auto-creates Jira defects with logs; later adopted and deployed by the dev team.",
         "Supported 4 releases and 2 hotfixes."
       ]
@@ -77,7 +77,7 @@
         "title": "Regression suite: 5h → 3h",
         "problem": "A ~3,000-test regression suite took 5 hours, slowing every release validation.",
         "approach": "Optimized one test class by hand, wrote rules from it, then built a Claude command to apply them across the suite. Added shared resources, parallel runs, and parallel cleanup in dependency order.",
-        "result": "Runtime 5h → 3h, cleanup ~12 min → ~30 sec. The command was used by all 8 people on the team.",
+        "result": "Runtime 5h → 3h, cleanup 6–12 min → under 2 min. The command was used by all 8 people on the team.",
         "tags": ["Rest Assured", "Java", "Parallel execution", "Claude"],
         "post": "regression-suite-5h-to-3h"
       },
@@ -108,7 +108,7 @@
   "skills": {
     "heading": "Skills",
     "groups": [
-      { "name": "Languages", "items": ["Python", "Java", "TypeScript", "SQL"] },
+      { "name": "Languages", "items": ["Java", "Python", "TypeScript", "SQL"] },
       { "name": "API & UI Testing", "items": ["pytest", "Rest Assured", "Postman", "Playwright", "Selenium"] },
       { "name": "Performance & Reliability", "items": ["k6", "JMeter", "Chaos Mesh"] },
       { "name": "Security & Identity", "items": ["OIDC", "SAML", "JWT", "mTLS"] },

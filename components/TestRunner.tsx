@@ -24,7 +24,7 @@ interface Tool {
 }
 
 /**
- * A pytest-xdist run in a terminal window: types the command, fills four progress
+ * A Maven/TestNG run in a terminal window: types the command, fills four progress
  * rows, then prints the green summary from content. Runs once; static under reduced motion.
  * All lines are rendered from the start (invisible) so the layout never shifts.
  */
@@ -105,8 +105,8 @@ export function TestRunner({ command, output, tools }: { command: string; output
           </p>
 
           <div className={cn("transition-opacity duration-300", stage >= 1 ? "opacity-100" : "opacity-0")}>
-            <Rule label="test session starts" className="text-[#8B90B8]" />
-            <p className="text-[#8B90B8]">bringing up nodes...</p>
+            <Rule label="T E S T S" className="text-[#8B90B8]" />
+            <p className="text-[#8B90B8]">running TestNG classes in parallel...</p>
           </div>
 
           {ROWS.map((pct, r) => {
@@ -168,7 +168,7 @@ export function TestRunner({ command, output, tools }: { command: string; output
   );
 }
 
-/** A pytest-style "===== label =====" line that fits any width. */
+/** A "===== label =====" line that fits any width. */
 function Rule({ label, className }: { label: string; className?: string }) {
   return (
     <div className={cn("flex items-center gap-2", className)}>

@@ -1,6 +1,6 @@
 ---
 title: "How I Cut a 3,000-Test Regression Suite from 5 Hours to 3"
-description: "Shared setup, parallel runs, and a cleanup step that went from 12 minutes to 30 seconds."
+description: "Shared setup, parallel runs, and a cleanup step that went from 6–12 minutes to under 2."
 date: "2026-11-18"
 tags: ["test-optimization", "rest-assured", "parallel-testing", "ai-in-qa"]
 draft: false
@@ -17,7 +17,7 @@ When a suite is that slow, people start skipping it. That is when bugs slip into
 Two things stood out:
 
 - **Repeated setup.** Many tests created the same expensive test data again and again, even when they only read it.
-- **Slow cleanup.** Deleting everything the tests created took about 12 minutes, because resources were deleted one by one.
+- **Slow cleanup.** Deleting everything the tests created took 6 to 12 minutes, because resources were deleted one by one.
 
 Neither was a single big bug. It was hundreds of small inefficiencies spread across the suite.
 
@@ -40,7 +40,7 @@ Applying these rules by hand across thousands of tests would have taken weeks. S
 
 The whole QA team of 8 used the command, and we applied it across most of the suite.
 
-## Fixing the cleanup: 12 minutes to 30 seconds
+## Fixing the cleanup: 6–12 minutes to under 2
 
 Cleanup was slow because it deleted resources one at a time. The new approach:
 
@@ -68,7 +68,7 @@ pool.shutdown();
 ## The result
 
 - Full regression: **5 hours → 3 hours**
-- Cleanup: **~12 minutes → ~30 seconds**
+- Cleanup: **6–12 minutes → under 2 minutes**
 - The rules and the command were adopted by the whole team
 
 ## What I learned
